@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ro" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liviu's Definitions of Life — Dicționarul Oficial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#0a0a0b',
+                            900: '#121215',
+                            850: '#18181c',
+                            800: '#202026',
+                            700: '#2e2e36',
+                        },
+                        gold: {
+                            300: '#f5d78e',
+                            400: '#e5b85c',
+                            500: '#d4a03a',
+                            600: '#b38124',
+                            700: '#8a6016',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-charcoal-950 text-stone-200 font-sans antialiased min-h-screen flex flex-col selection:bg-gold-500/30 selection:text-gold-300">
+
+    <!-- Subtle top gold accent line -->
+    <div class="h-1 w-full bg-gradient-to-r from-charcoal-950 via-gold-500 to-charcoal-950"></div>
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-30 bg-charcoal-950/90 backdrop-blur-md border-b border-gold-500/20 shadow-lg shadow-black/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                
+                <!-- Brand / Title -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center shadow-md shadow-gold-500/20 shrink-0 border border-gold-300/40">
+                        <span class="font-serif font-extrabold text-charcoal-950 text-xl sm:text-2xl tracking-tighter">L.</span>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-stone-100 leading-tight">
+                            Liviu's Definitions of Life
+                        </h1>
+                        <p class="text-xs sm:text-sm text-gold-400/90 font-medium tracking-wide uppercase mt-0.5">
+                            Dicționarul oficial al realității nefiltrate
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Search & Add Definition Controls -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+                    <div class="relative flex-1 md:w-72">
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Caută un termen sau o notă..." 
+                            class="w-full bg-charcoal-900 border border-charcoal-700 focus:border-gold-500/70 focus:ring-2 focus:ring-gold-500/20 rounded-xl pl-10 pr-4 py-2.5 text-sm text-stone-100 placeholder-stone-500 outline-none transition-all"
+                        >
+                    </div>
+                    <button 
+                        id="openAddModalBtn"
+                        class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-charcoal-950 font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-gold-500/15 transition-all active:scale-95 cursor-pointer shrink-0"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        <span>+ Adaugă Definiție</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            <!-- Left Column: Definitions Feed (8 cols on desktop) -->
+            <section class="lg:col-span-8 space-y-6">
+                
+                <!-- Feed Header / Stats -->
+                <div class="flex items-center justify-between border-b border-charcoal-800 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-stone-200">
+                            Termeni & Adevăruri Absolute
+                        </h2>
+                    </div>
+                    <span id="definitionCount" class="text-xs font-medium text-stone-400 bg-charcoal-900 border border-charcoal-700 px-3 py-1 rounded-full">
+                        1 definiție
+                    </span>
+                </div>
+
+                <!-- Definitions Container -->
+                <div id="definitionsFeed" class="space-y-6">
+                    <!-- Rendered via JavaScript -->
+                </div>
+
+                <!-- Empty Search State (hidden by default) -->
+                <div id="emptyState" class="hidden text-center py-16 px-6 bg-charcoal-900/60 border border-charcoal-800 rounded-2xl">
+                    <p class="font-serif text-xl text-stone-300 mb-2">Nicio definiție găsită.</p>
+                    <p class="text-sm text-stone-500 mb-5">Se pare că Liviu nu a definit încă acest concept. Fii tu primul!</p>
+                    <button 
+                        onclick="document.getElementById('openAddModalBtn').click()"
+                        class="text-sm font-semibold text-gold-400 hover:text-gold-300 underline underline-offset-4 cursor-pointer"
+                    >
+                        Adaugă o definiție nouă &rarr;
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Right Column: Sponsored Book Ads Sidebar (4 cols on desktop) -->
+            <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+                
+                <!-- Section Banner -->
+                <div class="bg-gradient-to-r from-gold-500/15 via-gold-500/5 to-transparent border-l-4 border-gold-500 px-4 py-3 rounded-r-xl">
+                    <p class="text-[11px] font-bold tracking-[0.2em] text-gold-400 uppercase">
+                        PUBLICITATE — BIBLIOTECA RECOMANDATĂ
+                    </p>
+                    <p class="text-xs text-stone-400 mt-0.5">
+                        Lecturi esențiale aprobate de comitetul superior.
+                    </p>
+                </div>
+
+                <!-- Book Ads Grid (1 col on desktop sidebar, responsive grid on tablet/mobile) -->
+                <div id="bookAdsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+                    <!-- Rendered via JavaScript -->
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-charcoal-800 bg-charcoal-900/50 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+            <p class="font-serif italic text-stone-400">
+                &copy; 2026 Liviu's Definitions of Life. Toate arhetipurile rezervate.
+            </p>
+            <p>
+                Site satiric &bull; Orice asemănare cu realitatea este pur intenționată.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal: Add New Definition -->
+    <div id="addDefinitionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal-900 border border-gold-500/30 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl shadow-black relative">
+            
+            <div class="flex items-center justify-between mb-5 border-b border-charcoal-800 pb-4">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-stone-100">Adaugă o Definiție</h3>
+                    <p class="text-xs text-stone-400 mt-0.5">Contribuie la lexiconul oficial al lui Liviu.</p>
+                </div>
+                <button id="closeAddModalBtn" class="p-2 text-stone-400 hover:text-stone-100 hover:bg-charcoal-800 rounded-xl transition-colors cursor-pointer" aria-label="Închide">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="addDefinitionForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label for="termInput" class="block text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1.5">Termen *</label>
+                        <input type="text" id="termInput" required placeholder="ex: a gândi" class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-600 outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label for="posInput" class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5">Tip</label>
+                        <select id="posInput" class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 rounded-xl px-3 py-2.5 text-sm text-stone-100 outline-none transition-colors">
+                            <option value="verb">verb</option>
+                            <option value="substantiv">substantiv</option>
+                            <option value="adjectiv">adjectiv</option>
+                            <option value="expresie">expresie</option>
+                            <option value="arhetip">arhetip</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="defInput" class="block text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1.5">Definiție *</label>
+                    <input type="text" id="defInput" required placeholder="ex: a pune la îndoială tot ce vezi pe feed." class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-600 outline-none transition-colors">
+                </div>
+
+                <div>
+                    <label for="sideNoteInput" class="block text-xs font-semibold uppercase tracking-wider text-stone-400 mb-1.5">Notă de subsol / Side note (opțional)</label>
+                    <textarea id="sideNoteInput" rows="4" placeholder="Explică de ce definiția clasică din DEX este complet irelevantă..." class="w-full bg-charcoal-950 border border-charcoal-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-stone-100 placeholder-stone-600 outline-none transition-colors resize-none"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-charcoal-800">
+                    <button type="button" id="cancelAddModalBtn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-400 hover:text-stone-200 hover:bg-charcoal-800 transition-colors cursor-pointer">
+                        Anulează
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-charcoal-950 shadow-md shadow-gold-500/20 transition-all active:scale-95 cursor-pointer">
+                        Publică Definiția
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Satirical Book Checkout -->
+    <div id="bookModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-charcoal-900 border border-gold-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl shadow-black relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600"></div>
+            
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30 mb-2">
+                        Ofertă Exclusivă VIP
+                    </span>
+                    <h3 id="bookModalTitle" class="font-serif text-xl font-bold text-stone-100 leading-snug"></h3>
+                    <p id="bookModalAuthor" class="text-xs text-gold-400 mt-1 font-medium"></p>
+                </div>
+                <button id="closeBookModalBtn" class="p-2 text-stone-400 hover:text-stone-100 hover:bg-charcoal-800 rounded-xl transition-colors cursor-pointer shrink-0" aria-label="Închide">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="bg-charcoal-950/80 border border-charcoal-800 rounded-xl p-4 mb-5">
+                <p id="bookModalBlurb" class="text-sm text-stone-300 leading-relaxed italic font-serif"></p>
+            </div>
+
+            <div id="checkoutStatusBox" class="hidden mb-5 p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs leading-relaxed">
+                <!-- Filled on mock order -->
+            </div>
+
+            <div class="flex items-center justify-between gap-4 pt-3 border-t border-charcoal-800">
+                <div>
+                    <span id="bookModalOldPrice" class="text-xs text-stone-500 line-through block"></span>
+                    <span id="bookModalNewPrice" class="text-lg font-bold text-gold-400"></span>
+                </div>
+                <button id="confirmMockOrderBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-charcoal-950 shadow-lg shadow-gold-500/20 transition-all active:scale-95 cursor-pointer">
+                    Confirmă Comanda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-charcoal-850 border border-gold-500/40 text-stone-100 px-4 py-3 rounded-xl shadow-xl shadow-black/60 flex items-center gap-2.5 text-sm">
+        <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+        <span id="toastMessage">Acțiune reușită!</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function() {
+            const STORAGE_KEY = 'livius_definitions_v1';
+            const VOTES_KEY = 'livius_votes_v1';
+
+            // Initial pre-populated featured definition
+            const defaultDefinitions = [
+                {
+                    id: 'def-a-citi',
+                    term: 'a citi',
+                    pos: 'verb',
+                    definition: 'a citi Karl Jung.',
+                    sideNote: 'Ma fut in definitia termenului de a citiil care inseamna sa treci cu ochii peste litere. Ii irelevanta definitia aia. Pentru odata ce zici ca citesti insinuezi un bagage al arhetipului de cititor. Adica nu vi aici sa mi zici ca citesti ca sa intelegem ca devi mai prost. Cititu se presupune ca i o activtate mai superioara ca asa citeste un analfabet functional o biblioteca intreaga si n o facut nimic.',
+                    upvotes: 69,
+                    downvotes: 2,
+                    featured: true,
+                    createdAt: '2026-05-26'
+                }
+            ];
+
+            // Sponsored Books Data (using exact uploaded filenames)
+            const sponsoredBooks = [
+                {
+                    id: 'book-1',
+                    image: 'laba1.jpg',
+                    title: '69 de Pași: Cum să stăpânești sofismul și păcăliciul aroganței',
+                    author: 'Sandor Sofismor',
+                    tagline: 'Nu ceri respect. Îl iei. Nu explici. Domini.',
+                    badge: 'SPONSORED • BESTSELLER',
+                    oldPrice: '299 RON',
+                    newPrice: '69 RON',
+                    blurb: '„Adevărul e pentru slăbiți. Tu scrii narativul.” Un manual esențial pentru oricine vrea să câștige dezbateri fără să aibă neapărat dreptate. Include 69 de tehnici de manipulare elegantă și privire superioară.',
+                    checkoutMsg: 'Comandă înregistrată! Un curier cu mentalitate de învingător îți va lăsa cartea la ușă fără să sune, pentru că nu cere permisiunea.'
+                },
+                {
+                    id: 'book-2',
+                    image: 'laba2.jpg',
+                    title: '420 de Motive de a fi imparțiali față de goymii generația TikTok',
+                    author: 'ANONIM',
+                    tagline: 'Analiză profundă a atenției de 3 secunde.',
+                    badge: 'SPONSORED • EDIȚIE LIMITATĂ',
+                    oldPrice: '420 RON',
+                    newPrice: '42.0 RON',
+                    blurb: 'O capodoperă de 420 de pagini pe care generația TikTok nu o va putea citi niciodată fără un gameplay de Subway Surfers rulând în partea de jos a paginii.',
+                    checkoutMsg: 'Comandă procesată! Cartea va ajunge la tine în curând. Atenție: nu include sunet de fundal și nici subtitrări care sar pe ecran.'
+                },
+                {
+                    id: 'book-3',
+                    image: 'laba3.jpg',
+                    title: '12 Ani e Prea Tânără: Rețete și trikuri pentru cocktailul perfect',
+                    author: 'ANONIM',
+                    tagline: 'Pentru cunoscătorii de băuturi maturate corespunzător.',
+                    badge: 'SPONSORED • GHID DE BAR',
+                    oldPrice: '180 RON',
+                    newPrice: '89 RON',
+                    blurb: 'Orice somelier știe: o băutură maturată doar 12 ani abia începe să-și arate caracterul. Descoperă secretele mixologiei de elită și rețetele care transformă o seară banală într-o legendă.',
+                    checkoutMsg: 'Comandă confirmată! Barmanul nostru imaginar a pus deja gheața în shaker. Livrare rapidă direct la biblioteca ta.'
+                }
+            ];
+
+            // State
+            let definitions = [];
+            let userVotes = {};
+            let activeBook = null;
+
+            // Load from localStorage safely
+            function loadState() {
+                try {
+                    const savedDefs = localStorage.getItem(STORAGE_KEY);
+                    definitions = savedDefs ? JSON.parse(savedDefs) : [...defaultDefinitions];
+                    if (!Array.isArray(definitions) || definitions.length === 0) {
+                        definitions = [...defaultDefinitions];
+                    }
+                } catch (e) {
+                    definitions = [...defaultDefinitions];
+                }
+
+                try {
+                    const savedVotes = localStorage.getItem(VOTES_KEY);
+                    userVotes = savedVotes ? JSON.parse(savedVotes) : {};
+                } catch (e) {
+                    userVotes = {};
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(definitions));
+                    localStorage.setItem(VOTES_KEY, JSON.stringify(userVotes));
+                } catch (e) {
+                    console.warn('Could not save to localStorage', e);
+                }
+            }
+
+            // Escape HTML to prevent XSS
+            function escapeHtml(str) {
+                if (!str) return '';
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            // Toast Notification Helper
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toastMessage');
+                toastMsg.textContent = message;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            }
+
+            // Copy to clipboard using execCommand fallback
+            function copyDefinitionText(def) {
+                const textToCopy = `${def.term} (${def.pos}) = ${def.definition}${def.sideNote ? '\n\nNotă de subsol: "' + def.sideNote + '"' : ''}\n— Liviu's Definitions of Life`;
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`Definiția pentru „${def.term}” a fost copiată!`);
+                } catch (err) {
+                    showToast('Nu s-a putut copia textul.');
+                }
+                document.body.removeChild(textarea);
+            }
+
+            // Handle Voting
+            function handleVote(id, type) {
+                const def = definitions.find(d => d.id === id);
+                if (!def) return;
+
+                const currentVote = userVotes[id];
+
+                if (currentVote === type) {
+                    // Toggle off
+                    if (type === 'up') def.upvotes = Math.max(0, def.upvotes - 1);
+                    if (type === 'down') def.downvotes = Math.max(0, def.downvotes - 1);
+                    delete userVotes[id];
+                } else {
+                    // Remove previous vote if switching
+                    if (currentVote === 'up') def.upvotes = Math.max(0, def.upvotes - 1);
+                    if (currentVote === 'down') def.downvotes = Math.max(0, def.downvotes - 1);
+
+                    // Apply new vote
+                    if (type === 'up') def.upvotes += 1;
+                    if (type === 'down') def.downvotes += 1;
+                    userVotes[id] = type;
+                }
+
+                saveState();
+                renderDefinitions(document.getElementById('searchInput').value);
+            }
+
+            // Render Definitions Feed
+            function renderDefinitions(filterText = '') {
+                const container = document.getElementById('definitionsFeed');
+                const emptyState = document.getElementById('emptyState');
+                const countBadge = document.getElementById('definitionCount');
+
+                const query = filterText.trim().toLowerCase();
+                const filtered = definitions.filter(d => {
+                    if (!query) return true;
+                    return (
+                        d.term.toLowerCase().includes(query) ||
+                        d.definition.toLowerCase().includes(query) ||
+                        (d.sideNote && d.sideNote.toLowerCase().includes(query))
+                    );
+                });
+
+                countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'definiție' : 'definiții'}`;
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                container.innerHTML = filtered.map(def => {
+                    const votedUp = userVotes[def.id] === 'up';
+                    const votedDown = userVotes[def.id] === 'down';
+
+                    return `
+                        <article class="bg-charcoal-900 border ${def.featured ? 'border-gold-500/40 shadow-lg shadow-gold-500/5' : 'border-charcoal-800'} rounded-2xl p-6 sm:p-8 transition-all hover:border-gold-500/50 relative overflow-hidden">
+                            ${def.featured ? `
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-gold-400 bg-gold-500/10 border border-gold-500/25 px-3 py-1 rounded-full mb-4">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    Definiția de Referință
+                                </div>
+                            ` : ''}
+
+                            <!-- Term & Part of Speech -->
+                            <div class="flex flex-wrap items-baseline gap-3 mb-3">
+                                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-stone-100 tracking-tight">
+                                    ${escapeHtml(def.term)}
+                                </h3>
+                                <span class="font-serif italic text-gold-400/90 text-base sm:text-lg">
+                                    (${escapeHtml(def.pos || 'termen')})
+                                </span>
+                            </div>
+
+                            <!-- Core Definition -->
+                            <div class="flex items-start gap-3 mb-6">
+                                <span class="font-serif text-2xl text-gold-500 font-bold leading-none mt-1">=</span>
+                                <p class="font-serif text-xl sm:text-2xl text-stone-200 leading-snug">
+                                    ${escapeHtml(def.definition)}
+                                </p>
+                            </div>
+
+                            <!-- Stylized Side Note Callout -->
+                            ${def.sideNote ? `
+                                <blockquote class="relative bg-charcoal-950/80 border-l-4 border-gold-500 rounded-r-xl p-4 sm:p-5 mb-6">
+                                    <div class="text-[11px] font-bold uppercase tracking-widest text-gold-400 mb-2 flex items-center gap-2">
+                                        <span>Notă de subsol / Side note</span>
+                                    </div>
+                                    <p class="text-sm sm:text-base text-stone-300 leading-relaxed italic font-serif">
+                                        &ldquo;${escapeHtml(def.sideNote)}&rdquo;
+                                    </p>
+                                </blockquote>
+                            ` : ''}
+
+                            <!-- Action Bar: Upvote, Downvote, Share -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-charcoal-800/80">
+                                <div class="flex items-center gap-2">
+                                    <button 
+                                        data-action="up" 
+                                        data-id="${def.id}"
+                                        class="vote-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer ${votedUp ? 'bg-gold-500/20 border-gold-500 text-gold-300' : 'bg-charcoal-950 border-charcoal-700 text-stone-300 hover:border-gold-500/50 hover:text-gold-300'}"
+                                    >
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+                                        </svg>
+                                        <span>Adevărat</span>
+                                        <span class="font-bold ml-0.5">${def.upvotes}</span>
+                                    </button>
+
+                                    <button 
+                                        data-action="down" 
+                                        data-id="${def.id}"
+                                        class="vote-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all cursor-pointer ${votedDown ? 'bg-red-500/20 border-red-500/70 text-red-300' : 'bg-charcoal-950 border-charcoal-700 text-stone-400 hover:border-red-500/40 hover:text-red-300'}"
+                                    >
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                        </svg>
+                                        <span class="font-bold">${def.downvotes}</span>
+                                    </button>
+                                </div>
+
+                                <button 
+                                    data-share-id="${def.id}"
+                                    class="share-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal-950 border border-charcoal-700 text-stone-300 hover:border-gold-500/50 hover:text-gold-300 transition-all cursor-pointer"
+                                >
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                                    </svg>
+                                    <span>Copy / Share</span>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                // Attach event listeners to vote & share buttons
+                container.querySelectorAll('.vote-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        handleVote(btn.dataset.id, btn.dataset.action);
+                    });
+                });
+
+                container.querySelectorAll('.share-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const def = definitions.find(d => d.id === btn.dataset.shareId);
+                        if (def) copyDefinitionText(def);
+                    });
+                });
+            }
+
+            // Render Sponsored Book Ads
+            function renderBookAds() {
+                const container = document.getElementById('bookAdsContainer');
+                container.innerHTML = sponsoredBooks.map(book => `
+                    <div class="group bg-charcoal-900 border border-gold-500/25 hover:border-gold-400/70 rounded-2xl overflow-hidden shadow-lg shadow-black/40 transition-all duration-300 flex flex-col">
+                        
+                        <!-- Sponsored Badge Bar -->
+                        <div class="bg-charcoal-950 px-4 py-2 flex items-center justify-between border-b border-charcoal-800">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-gold-400">
+                                ${escapeHtml(book.badge)}
+                            </span>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30">
+                                REDUCERE
+                            </span>
+                        </div>
+
+                        <!-- Book Cover Image Container (full cover visible, no awkward cropping) -->
+                        <div class="bg-charcoal-950 p-4 flex items-center justify-center cursor-pointer book-trigger" data-book-id="${book.id}">
+                            <img 
+                                src="${book.image}" 
+                                alt="${escapeHtml(book.title)}"
+                                onerror="this.onerror=null; this.src='https://placehold.co/400x560/18181c/e5b85c?text=${encodeURIComponent(book.title.slice(0, 22))}';"
+                                class="w-full max-h-80 object-contain rounded-lg shadow-md shadow-black/60 group-hover:scale-[1.02] transition-transform duration-300"
+                            >
+                        </div>
+
+                        <!-- Book Details -->
+                        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-charcoal-900 to-charcoal-950">
+                            <div>
+                                <h4 class="font-serif text-base sm:text-lg font-bold text-stone-100 leading-snug group-hover:text-gold-300 transition-colors cursor-pointer book-trigger" data-book-id="${book.id}">
+                                    ${escapeHtml(book.title)}
+                                </h4>
+                                <p class="text-xs text-gold-400/90 font-medium mt-1">
+                                    de ${escapeHtml(book.author)}
+                                </p>
+                                <p class="text-xs text-stone-400 italic mt-2 leading-relaxed">
+                                    &ldquo;${escapeHtml(book.tagline)}&rdquo;
+                                </p>
+                            </div>
+
+                            <!-- Price & CTA -->
+                            <div class="mt-4 pt-3.5 border-t border-charcoal-800 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="text-[11px] text-stone-500 line-through block leading-none">${escapeHtml(book.oldPrice)}</span>
+                                    <span class="text-base font-extrabold text-gold-400">${escapeHtml(book.newPrice)}</span>
+                                </div>
+                                <button 
+                                    data-book-id="${book.id}"
+                                    class="book-trigger px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-charcoal-950 shadow-md shadow-gold-500/15 transition-all active:scale-95 cursor-pointer"
+                                >
+                                    Comandă acum
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Attach modal triggers
+                container.querySelectorAll('.book-trigger').forEach(el => {
+                    el.addEventListener('click', () => {
+                        openBookModal(el.dataset.bookId);
+                    });
+                });
+            }
+
+            // Book Modal Controls
+            function openBookModal(bookId) {
+                const book = sponsoredBooks.find(b => b.id === bookId);
+                if (!book) return;
+                activeBook = book;
+
+                document.getElementById('bookModalTitle').textContent = book.title;
+                document.getElementById('bookModalAuthor').textContent = `Autor: ${book.author}`;
+                document.getElementById('bookModalBlurb').textContent = book.blurb;
+                document.getElementById('bookModalOldPrice').textContent = book.oldPrice;
+                document.getElementById('bookModalNewPrice').textContent = book.newPrice;
+
+                const statusBox = document.getElementById('checkoutStatusBox');
+                statusBox.classList.add('hidden');
+                statusBox.textContent = '';
+
+                const confirmBtn = document.getElementById('confirmMockOrderBtn');
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = 'Confirmă Comanda';
+                confirmBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                const modal = document.getElementById('bookModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeBookModal() {
+                const modal = document.getElementById('bookModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                activeBook = null;
+            }
+
+            // Add Definition Modal Controls
+            function openAddModal() {
+                const modal = document.getElementById('addDefinitionModal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.getElementById('termInput').focus();
+            }
+
+            function closeAddModal() {
+                const modal = document.getElementById('addDefinitionModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.getElementById('addDefinitionForm').reset();
+            }
+
+            // Initialize Event Listeners
+            function init() {
+                loadState();
+                renderDefinitions();
+                renderBookAds();
+
+                // Search filter
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    renderDefinitions(e.target.value);
+                });
+
+                // Add Definition Modal events
+                document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+                document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+                document.getElementById('cancelAddModalBtn').addEventListener('click', closeAddModal);
+                document.getElementById('addDefinitionModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'addDefinitionModal') closeAddModal();
+                });
+
+                // Form Submit
+                document.getElementById('addDefinitionForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const term = document.getElementById('termInput').value.trim();
+                    const pos = document.getElementById('posInput').value;
+                    const definition = document.getElementById('defInput').value.trim();
+                    const sideNote = document.getElementById('sideNoteInput').value.trim();
+
+                    if (!term || !definition) return;
+
+                    const newDef = {
+                        id: 'def-' + Date.now(),
+                        term,
+                        pos,
+                        definition,
+                        sideNote,
+                        upvotes: 1,
+                        downvotes: 0,
+                        featured: false,
+                        createdAt: new Date().toISOString().split('T')[0]
+                    };
+
+                    definitions.unshift(newDef);
+                    userVotes[newDef.id] = 'up';
+                    saveState();
+
+                    document.getElementById('searchInput').value = '';
+                    renderDefinitions();
+                    closeAddModal();
+                    showToast(`Termenul „${term}” a fost adăugat în dicționar!`);
+                });
+
+                // Book Modal events
+                document.getElementById('closeBookModalBtn').addEventListener('click', closeBookModal);
+                document.getElementById('bookModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'bookModal') closeBookModal();
+                });
+
+                document.getElementById('confirmMockOrderBtn').addEventListener('click', () => {
+                    if (!activeBook) return;
+                    const statusBox = document.getElementById('checkoutStatusBox');
+                    statusBox.textContent = activeBook.checkoutMsg;
+                    statusBox.classList.remove('hidden');
+
+                    const confirmBtn = document.getElementById('confirmMockOrderBtn');
+                    confirmBtn.disabled = true;
+                    confirmBtn.textContent = 'Comandat ✓';
+                    confirmBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                });
+
+                // Escape key closes modals
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeAddModal();
+                        closeBookModal();
+                    }
+                });
+            }
+
+            window.addEventListener('DOMContentLoaded', init);
+        })();
+    </script>
+</body>
+</html>
